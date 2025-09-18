@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-dark me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <i class="bi bi-play-btn-fill text-danger me-1" style="font-size: 1.5rem;"></i>
+                    <span class="fw-bold">YouTube</span>
+                </a>
+            </div>
+            <form class="d-flex mx-auto search-form" role="search">
+                <div class="input-group">
+                    <input class="form-control search-input" type="search" placeholder="Pesquisar" aria-label="Pesquisar">
+                    <button class="btn btn-outline-secondary search-btn" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+                <button class="btn btn-dark ms-2" type="button" title="Pesquisa por voz">
+                    <i class="bi bi-mic-fill"></i>
+                </button>
+            </form>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-dark me-2" type="button" title="Notificações">
+                    <i class="bi bi-bell"></i>
+                </button>
+                <button class="btn btn-dark" type="button" title="Perfil do usuário">
+                    <i class="bi bi-person-circle"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="offcanvas offcanvas-start sidebar" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-play-btn-fill text-danger me-1" style="font-size: 1.5rem;"></i>
+                <span class="fw-bold">YouTube</span>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Início</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    <span>Shorts</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <i class="bi bi-collection-play-fill"></i>
+                    <span>Inscrições</span>
+                </a>
+                <hr class="sidebar-divider">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-folder-fill"></i>
+                    <span>Biblioteca</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Histórico</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <i class="bi bi-play-circle-fill"></i>
+                    <span>Seus vídeos</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <i class="bi bi-clock-fill"></i>
+                    <span>Assistir mais tarde</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <i class="bi bi-hand-thumbs-up-fill"></i>
+                    <span>Vídeos marcados com "Gostei"</span>
+                </a>
+                <hr class="sidebar-divider">
+                <h6 class="sidebar-heading px-3 mb-3 text-muted">Inscrições</h6>
+                <a class="nav-link" href="#">
+                    <div class="channel-avatar bg-primary"></div>
+                    <span>Canal Tech</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <div class="channel-avatar bg-success"></div>
+                    <span>Programação</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <div class="channel-avatar bg-warning"></div>
+                    <span>Música</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+    <div class="sidebar-desktop d-none d-lg-block">
+        <nav class="nav flex-column">
+            <a class="nav-link active" href="#" title="Início">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Início</span>
+            </a>
+            <a class="nav-link" href="#" title="Shorts">
+                <i class="bi bi-lightning-charge-fill"></i>
+                <span>Shorts</span>
+            </a>
+            <a class="nav-link" href="#" title="Inscrições">
+                <i class="bi bi-collection-play-fill"></i>
+                <span>Inscrições</span>
+            </a>
+            <a class="nav-link" href="#" title="Biblioteca">
+                <i class="bi bi-folder-fill"></i>
+                <span>Biblioteca</span>
+            </a>
+        </nav>
+    </div>
+    <main class="main-content">
+        <div class="container-fluid">
+            <div class="category-tags mb-4">
+                <span class="badge bg-dark me-2 active">Tudo</span>
+                <span class="badge bg-secondary me-2">Música</span>
+                <span class="badge bg-secondary me-2">Jogos</span>
+                <span class="badge bg-secondary me-2">Tecnologia</span>
+                <span class="badge bg-secondary me-2">Notícias</span>
+                <span class="badge bg-secondary me-2">Esportes</span>
+                <span class="badge bg-secondary me-2">Comédia</span>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://via.placeholder.com/320x180/FF0000/FFFFFF?text=Vídeo+1" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">12:34</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-primary me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">Como criar uma interface do YouTube com Bootstrap</h6>
+                                    <p class="video-meta">Canal de Tecnologia</p>
+                                    <p class="video-meta">1,2 mi de visualizações • há 2 dias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://via.placeholder.com/320x180/00FF00/FFFFFF?text=Vídeo+2" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">8:15</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-success me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">Tutorial completo de CSS Grid e Flexbox</h6>
+                                    <p class="video-meta">Programação Web</p>
+                                    <p class="video-meta">850 mil visualizações • há 1 semana</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://via.placeholder.com/320x180/0000FF/FFFFFF?text=Vídeo+3" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">15:42</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-info me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">As melhores práticas de desenvolvimento front-end em 2024</h6>
+                                    <p class="video-meta">Dev Masters</p>
+                                    <p class="video-meta">2,5 mi de visualizações • há 3 dias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://via.placeholder.com/320x180/FFA500/FFFFFF?text=Vídeo+4" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">20:18</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-warning me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">JavaScript ES6+: Recursos essenciais para desenvolvedores</h6>
+                                    <p class="video-meta">JavaScript Brasil</p>
+                                    <p class="video-meta">1,8 mi de visualizações • há 5 dias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://via.placeholder.com/320x180/8A2BE2/FFFFFF?text=Vídeo+5" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">9:27</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-danger me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">React vs Vue: Qual framework escolher em 2024?</h6>
+                                    <p class="video-meta">Frontend News</p>
+                                    <p class="video-meta">920 mil visualizações • há 4 dias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://via.placeholder.com/320x180/FF1493/FFFFFF?text=Vídeo+6" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">13:55</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-primary me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">Node.js: Criando APIs REST completas</h6>
+                                    <p class="video-meta">Backend Masters</p>
+                                    <p class="video-meta">1,4 mi de visualizações • há 1 semana</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail"></div>
+                            <img src="https://via.placeholder.com/320x180/32CD32/FFFFFF?text=Vídeo+7" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">18:12</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-success me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">Design System: Como criar componentes reutilizáveis</h6>
+                                    <p class="video-meta">UX/UI Design</p>
+                                    <p class="video-meta">680 mil visualizações • há 6 dias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://via.placeholder.com/320x180/FF4500/FFFFFF?text=Vídeo+8" class="card-img-top" alt="Thumbnail do vídeo">
+                            <span class="video-duration">22:45</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="channel-avatar bg-info me-3"></div>
+                                <div class="video-info">
+                                    <h6 class="video-title">Docker para desenvolvedores: Do básico ao avançado</h6>
+                                    <p class="video-meta">DevOps Brasil</p>
+                                    <p class="video-meta">2,1 mi de visualizações • há 2 semanas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-dark text-light py-4 mt-5"></footer>
+        <div class="container"></div>
+            <div class="row">
+                <div class="col-md-3"></div>
+                    <h6>Sobre</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Imprensa</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Direitos autorais</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Entre em contato</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Criadores</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Anunciar</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Desenvolvedores</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Termos</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Privacidade</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Termos</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Segurança</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <p class="text-muted small">© 2024 YouTube Clone</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
